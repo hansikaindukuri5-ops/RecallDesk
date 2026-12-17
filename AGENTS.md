@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Light theme only: `src/styles.css` has no `.dark` block and none may be added. Why: the owner ruled out dark surfaces.
+- Mock data lives in `src/data/mock*.ts`; pages never define sample data inline. Why: one place to swap for real data.
+- All backend-bound actions go through `src/services/api.ts` (placeholders for a future FastAPI backend). Why: wiring the backend later should touch one file.
+- Filters, search text, tabs and selection live in URL search params via `validateSearch` and `src/lib/search-params.ts`. Why: views stay shareable and survive reloads.
